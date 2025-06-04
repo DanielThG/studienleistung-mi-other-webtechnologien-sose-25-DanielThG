@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const dotenv = require("dotenv");
 const { Pool } = require("pg");
+//const session = require("express-session");
 
 dotenv.config();
 const PORT = process.env.PORT;
@@ -10,8 +11,21 @@ const app = express();
 app.use(express.static("public"));
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "pug");
+app.use(express.urlencoded({ extended: true }));
+/*
+app.use(session({
+  secret: process.env.SESSION_SECRET || "geheimnis",
+  resave: false,
+  saveUninitialized: false
+}));*/
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+/*
+function requireLogin(req, res, next) {
+  if(!req.session.userid) return res.redirect("/login");
+  next();
+}*/
+
 
 // Hilfsfunktion für Trends
 function getTrends(textRows) {
@@ -29,7 +43,38 @@ function getTrends(textRows) {
     .map(([hashtag, count]) => ({ hashtag, count }));
 }
 
+/*
+//Registrierung
+app.get("/", (req, res) => {
+  if(req.session.userid) return res.redirect("/dashboard");
+  res.render("landing", { activePage: ""});
+});
+
+app.get("/register", (req, res) => res.render("register", {activePage:""}));
+app.post("/register", async (req, res) => {
+  const{username, password, birthday} = req.body;
+  //TODO
+  res.redirect("/login");
+});
+
+// Login
+app.get("/login", (req, res) => res.render("login", { activePage: "" }));
+app.post("/login", async (req, res) => {
+  const { username, password } = req.body;
+  // TODO: Zugangsdaten prüfen
+  // Beispiel: const user = await pool.query(...);
+  // if (user) req.session.userId = user.id;
+  res.redirect("/dashboard");
+});
+
+// Logout
+app.get("/logout", (req, res) => {
+  req.session.destroy(() => res.redirect("/"));
+});
+*/
+
 // Dashboard: Alle Others inkl. Usernamen
+//TODO requireLogin hinzufügen
 app.get('/dashboard', async (req, res) => {
   const result = await pool.query(`
     SELECT o.text, o.created AS timestamp, u.name AS user, u.profile_pic AS avatar
