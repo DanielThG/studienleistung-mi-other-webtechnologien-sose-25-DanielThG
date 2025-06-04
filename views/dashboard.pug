@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h2(style="margin-left: 1.5rem;") Startseite
+  ul(style="padding-left: 0; width: 100%;")
+    each o in others
+      li(style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0; border: 1px solid #eee; border-radius: 0; background: #fafbfc; padding: 1rem 1.2rem 0.5rem 1.2rem; border-bottom: none; width: 100%;")
+        img(src=`/img/users/${o.avatar}.png`, alt="Profilbild", width="40", height="40", style="border-radius: 50%; object-fit: cover; margin-top: 2px;")
+        .message-content(style="flex: 1;")
+          .message-header(style="display: flex; align-items: center; gap: 0.2rem;")
+            span(style="font-weight: bold; font-size: 1.1rem;")= o.user
+            span(style="color: #aaa; margin-left: 0.3rem;") @#{o.avatar}
+            span(style="color: #bbb; margin: 0 0.3rem;") &middot;
+            -
+              const dt = new Date(o.timestamp);
+              const date = dt.toLocaleDateString('de-DE');
+              const time = dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            span(style="color: #bbb; font-size: 0.95rem;")= `${date} um ${time}`
+          .message-text= o.text
+    li(style="height: 0; border-top: 1px solid #eee; margin: 0; padding: 0; background: none;")
+
+
+block trends
+  each t in trends
+    .trend(style="margin-bottom: 1.2rem;")
+      div(style="font-weight: bold; font-size: 1.1rem;")= t.hashtag
+      div(style="color: #888; font-size: 1rem;")= `${t.count} Other`

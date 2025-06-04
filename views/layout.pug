@@ -1,0 +1,156 @@
+doctype html
+html(lang="de")
+  head
+    meta(charset="UTF-8")
+    title OTHer
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css")
+  link(rel="stylesheet", href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300&display=swap")
+  style.
+    body {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-weight: 300;
+      background: #fff;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+      .container-main {
+        display: flex;
+        min-height: 100vh;
+        align-items: flex-start;
+        background: #fff;
+      }
+      .sidebar {
+        width: 260px;
+        min-width: 220px;
+        background: #fff;
+        border-right: 1px solid #eee;
+        padding: 2rem 1rem 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+      }
+      .sidebar .logo {
+        width: 38px;
+        margin-bottom: 2rem;
+      }
+      .sidebar .nav-link {
+        color: #222;
+        font-size: 1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        text-decoration: none;
+        transition: font-weight 0.2s;
+      }
+      .sidebar .nav-link.active, .sidebar .nav-link:focus {
+        font-weight: 700;
+        background: none;
+      }
+      .sidebar .nav-link i {
+        font-size: 1.3rem;
+        margin-right: 0.8rem;
+      }
+      .sidebar .btn {
+        width: 100%;
+        margin-bottom: 1rem;
+        border-radius: 2rem;
+        font-weight: 500;
+        background: #007bff;
+        color: #fff;
+      }
+      .main-content {
+        flex: 1;
+        /*max-width: 700px;
+        margin: 0 auto;*/
+        padding: 2rem 2rem 2rem 0;
+        min-height: 100vh;
+        border-right: 1px solid #eee;
+      }
+      .rightbar {
+        width: 320px;
+        min-width: 260px;
+        padding: 2rem 1.5rem 1rem 1.5rem;
+        background: #fff;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: #f5f5f5;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .search-box i {
+        color: #888;
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+      }
+      .search-box input {
+        border: none;
+        background: transparent;
+        outline: none;
+        width: 100%;
+      }
+      .trends-box {
+        background: #f5f7fa;
+        border-radius: 1rem;
+        padding: 1.5rem 1rem;
+      }
+      .trends-box h5 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 1.2rem;
+      }
+      .trend {
+        margin-bottom: 1rem;
+      }
+      .trend .hashtag {
+        font-weight: bold;
+      }
+      .trend .count {
+        color: #888;
+        font-size: 0.95rem;
+      }
+  body
+    .container-main
+      // Sidebar links
+      .sidebar
+        a(href="/dashboard")
+          img.logo(src="/img/logo.svg", alt="OTHer Logo")
+        ul.nav.flex-column.mb-4(style="list-style: none; padding-left: 0;")
+         li.nav-item
+           a.nav-link(class=activePage === 'dashboard' ? 'active' : '', href="/dashboard")
+             i.bi.bi-house-door-fill
+             span.align-middle Startseite
+         li.nav-item
+           a.nav-link(class=activePage === 'profile' ? 'active' : '', href="/profile")
+             i.bi.bi-person-fill
+             span.align-middle Profil
+         li.nav-item
+           a.nav-link(class=activePage === 'users' ? 'active' : '', href="/users")
+             i.bi.bi-people-fill
+             span.align-middle Nutzer
+        button.btn.btn-primary(type="button") Othern
+        button.btn.btn-primary(type="button") Logout
+      // Hauptinhalt Mitte
+      .main-content
+        block content
+      // Rechte Spalte
+      .rightbar
+        form.search-box
+          i.bi.bi-search
+          input(type="text", placeholder="Other durchsuchen", disabled)
+        .trends-box
+          h5 Trends für dich
+          // Trends werden dynamisch im dashboard.pug gerendert
+          block trends

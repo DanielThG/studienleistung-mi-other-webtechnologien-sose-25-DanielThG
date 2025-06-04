@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h2(style="margin-left: 1.5rem;") Registrierte Nutzer
+  ul(style="padding-left: 0; width: 100%;")
+    each u in users
+      li(style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0; border: 1px solid #eee; border-radius: 0; background: #fafbfc; padding: 1rem 1.2rem 0.5rem 1.2rem; border-bottom: none; width: 100%; font-size: 1.1rem;")
+        img(src=`/img/users/${u.profile_pic}.png`, alt="Profilbild", width="40", height="40", style="border-radius: 50%; object-fit: cover;")
+        span(style="font-weight: bold; font-size: 1.1rem;")= u.name
+  li(style="height: 0; border-top: 1px solid #eee; margin: 0; padding: 0; background: none;")
+
+block trends
+  each t in trends
+    .trend(style="margin-bottom: 1.2rem;")
+      div(style="font-weight: bold; font-size: 1.1rem;")= t.hashtag
+      div(style="color: #888; font-size: 1rem;")= `${t.count} Other`
