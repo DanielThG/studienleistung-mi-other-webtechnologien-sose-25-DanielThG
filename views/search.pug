@@ -1,0 +1,26 @@
+extends layout
+
+block content
+  h2.ms-3 Suchergebnisse für "#{searchQuery}"
+  if users.length
+    ul.list-unstyled.w-100
+      each u in users
+        li.d-flex.align-items-center.gap-2.mb-0.border.rounded-0.bg-light.px-2.py-2.border-bottom-0.w-100.fs-6
+          img(src=`/img/users/${u.profile_pic}.png`, alt="Profilbild", width="32", height="32", class="rounded-circle object-fit-cover")
+          a.ms-1.text-decoration-none.text-reset(href=`/users/${u.user_id}`)= u.name
+          if u.is_followed
+            button.follow-btn.btn.btn-outline-secondary.btn-sm.ms-auto.following(data-userid=u.user_id) Entfolgen
+          else
+            button.follow-btn.btn.btn-primary.btn-sm.ms-auto(data-userid=u.user_id) Folgen
+      li.border-top.m-0.p-0.bg-transparent(style="height:0;")
+  else
+    p.text-muted.ms-3 Keine Nutzer gefunden.
+
+block trends
+  each t in trends
+    .mb-4
+      div.fw-bold.fs-5= t.hashtag
+      div.text-secondary.fs-6= `${t.count} Other`
+
+block scripts
+ script(src="/main.js")

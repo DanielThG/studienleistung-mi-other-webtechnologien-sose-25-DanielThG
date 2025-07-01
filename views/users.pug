@@ -1,16 +1,27 @@
 extends layout
 
 block content
-  h2(style="margin-left: 1.5rem;") Registrierte Nutzer
-  ul(style="padding-left: 0; width: 100%;")
+  h2.ms-3 Registrierte Nutzer
+  ul.list-unstyled.w-100
     each u in users
-      li(style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0; border: 1px solid #eee; border-radius: 0; background: #fafbfc; padding: 1rem 1.2rem 0.5rem 1.2rem; border-bottom: none; width: 100%; font-size: 1.1rem;")
-        img(src=`/img/users/${u.profile_pic}.png`, alt="Profilbild", width="40", height="40", style="border-radius: 50%; object-fit: cover;")
-        span(style="font-weight: bold; font-size: 1.1rem;")= u.name
-  li(style="height: 0; border-top: 1px solid #eee; margin: 0; padding: 0; background: none;")
+      li.d-flex.align-items-center.gap-2.mb-0.border.rounded-0.bg-light.px-2.py-2.border-bottom-0.w-100.fs-6
+        img(src=`/img/users/${u.profile_pic}.png`, alt="Profilbild", width="32", height="32", class="rounded-circle object-fit-cover")
+        a.ms-1.text-decoration-none.text-reset(href=`/users/${u.user_id}`)= u.name
+        if u.is_followed
+          button.follow-btn.btn.btn-outline-secondary.btn-sm.ms-auto.following(data-userid=u.user_id) Entfolgen
+          //form(method="post", action=`/unfollow/${u.user_id}`, class="ms-auto", data-ajax-unfollow, data-userid=u.user_id)
+            button.btn.btn-outline-secondary.btn-sm(type="submit") Entfolgen
+        else
+          button.follow-btn.btn.btn-primary.btn-sm.ms-auto(data-userid=u.user_id) Folgen
+          //form(method="post", action=`/follow/${u.user_id}`, class="ms-auto", data-ajax-follow, data-userid=u.user_id)
+            button.btn.btn-primary.btn-sm(type="submit") Folgen
 
+    li.border-top.m-0.p-0.bg-transparent(style="height:0;")
 block trends
   each t in trends
-    .trend(style="margin-bottom: 1.2rem;")
-      div(style="font-weight: bold; font-size: 1.1rem;")= t.hashtag
-      div(style="color: #888; font-size: 1rem;")= `${t.count} Other`
+    .mb-4
+      div.fw-bold.fs-5= t.hashtag
+      div.text-secondary.fs-6= `${t.count} Other`
+
+block scripts
+  script(src="/main.js")

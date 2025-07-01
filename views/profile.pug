@@ -1,0 +1,83 @@
+extends layout
+
+block content
+  h2.ms-3 Profil
+  .mb-3.mt-4
+    if isOwnProfile
+      form(method="post", action="/profile/pic", enctype="multipart/form-data", class="mb-3")
+        .position-relative.d-inline-block(style="width:128px; height:128px;")
+          label(for="profile_pic", style="cursor:pointer;")
+            img(
+              src=`/img/users/${user.profile_pic || 'default'}.png`,
+              alt="Profilbild",
+              width="128",
+              height="128",
+              class="rounded-circle object-fit-cover mb-3"
+            )
+            i.bi.bi-pencil-fill.position-absolute.top-50.start-50.translate-middle.fs-2.text-white(style="opacity:0.85; display:none; pointer-events:none;")
+          input#profile_pic.form-control.d-none(type="file", name="profile_pic", accept="image/png,image/jpeg", required, onchange="this.form.submit()")
+        style.
+          .position-relative:hover .bi-pencil-fill {
+            display: block !important;
+          }
+    else
+      .position-relative.d-inline-block(style="width:128px; height:128px;")
+        img(
+          src=`/img/users/${user.profile_pic || 'default'}.png`,
+          alt="Profilbild",
+          width="128",
+          height="128",
+          class="rounded-circle object-fit-cover mb-3"
+        )
+    div.fw-bold.fs-6= user.name
+    div.text-secondary.fs-6 @#{user.name || 'default'}
+    if user.created
+      -
+        const createdDt = new Date(user.created);
+        const createdDate = createdDt.toLocaleDateString('de-DE');
+      div.fs-6 Registriert am #{createdDate}
+    if user.birthday
+      -
+        const bdayDt = new Date(user.birthday);
+        const bdayDate = bdayDt.toLocaleDateString('de-DE');
+      div.fs-6 Geboren am #{bdayDate}
+  if user.bio_text
+    p.fs-6.mt-3= user.bio_text
+  else
+    p.text-muted.mt-6 Noch keine Bio hinterlegt.
+  if userOthers
+    .d-flex.justify-content-between.text-center.w-100.mb-3
+      div
+        span.fw-bold= userOthers.length
+        |  Other
+      div
+        span.fw-bold= followerCount
+        |  Follower
+      div
+        | Du folgst
+        span.fw-bold= followingCount
+    if userOthers.length
+      ul.list-unstyled.w-100
+        each o in userOthers
+          li.d-flex.align-items-start.gap-2.mb-0.border.rounded-0.bg-light.px-2.py-2.border-bottom-0.w-100
+            img(src=`/img/users/${user.profile_pic || 'default'}.png`, alt="Profilbild", width="32", height="32", class="rounded-circle object-fit-cover mt-1")
+            .flex-grow-1
+              .d-flex.align-items-center.gap-1
+                span.fw-bold.fs-6= user.name
+                span.text-secondary.ms-1.small @#{user.profile_pic || 'default'}
+                span.text-muted.mx-2.small &middot;
+                -
+                  const dt = new Date(o.created);
+                  const date = dt.toLocaleDateString('de-DE');
+                  const time = dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                span.text-muted.fs-7.small= `${date} um ${time}`
+              .message-text.small= o.text
+        li.border-top.m-0.p-0.bg-transparent(style="height:0;")
+    else
+      p.text-muted Noch keine Others verfasst.
+
+block trends
+  each t in trends
+    .mb-4
+      div.fw-bold.fs-5= t.hashtag
+      div.text-secondary.fs-6= `${t.count} Other`

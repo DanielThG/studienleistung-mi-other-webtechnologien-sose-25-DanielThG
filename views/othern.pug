@@ -1,0 +1,8 @@
+extends layout
+
+block content
+  h2.ms-3 Othern
+  form(method="post", action="/othern", class="w-100")
+    .mb-3
+      textarea.form-control(name="otherText", rows="4", placeholder="Schreibe deinen Other hier...", required)
+    button.btn.btn-primary(type="submit") Other absenden

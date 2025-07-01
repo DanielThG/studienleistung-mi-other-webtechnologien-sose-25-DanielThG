@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  ul.list-unstyled.w-100
+    each o in others
+      li.d-flex.align-items-start.gap-2.mb-0.border.bg-light.px-2.py-2.border-bottom-0.w-100
+        img(src=`/img/users/${o.avatar}.png`, alt="Profilbild", width="32", height="32", class="rounded-circle object-fit-cover mt-1")
+        .flex-grow-1
+          .d-flex.align-items-center.gap-1
+            span.fw-bold.fs-6= o.user
+            span.text-secondary.ms-1.small @#{o.avatar}
+            span.text-muted.mx-2.small &middot;
+            -
+              const dt = new Date(o.timestamp);
+              const date = dt.toLocaleDateString('de-DE');
+              const time = dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            span.text-muted.fs-7.small= `${date} um ${time}`
+          .message-text.small= o.text
+    li.border-top.m-0.p-0.bg-transparent(style="height:0;")
