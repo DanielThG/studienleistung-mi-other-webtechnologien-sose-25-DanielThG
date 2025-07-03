@@ -83,14 +83,13 @@ function getTrends(textRows) {
 
 
 // Dashboard
-// Dashboard
 app.get('/dashboard', requireLogin, async (req, res) => {
   const result = await dbClient.query(`
     SELECT o.text, o.created AS timestamp, u.name AS user, u.profile_pic AS avatar
     FROM others o
     JOIN users u ON o.user_id = u.user_id
-    JOIN follows f ON o.user_id = f.followee
-    WHERE f.follower = $1
+    LEFT JOIN follows f ON o.user_id = f.followee AND f.follower = $1
+    WHERE f.follower = $1 OR o.user_id = $1
     ORDER BY o.created DESC
   `, [req.session.userid]);
   const allOthers = await dbClient.query("SELECT text FROM others");
